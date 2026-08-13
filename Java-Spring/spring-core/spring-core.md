@@ -10,12 +10,12 @@
 
 Spring doesn't just `new` up your objects — a managed bean goes through a defined pipeline from definition to destruction:
 
-1. **Instantiation** — container calls the constructor (or a factory method/`@Bean` method).
-2. **Populate properties** — dependencies injected (constructor args already in, now setter/field injection happens).
-3. **`BeanNameAware` / `BeanFactoryAware` / `ApplicationContextAware`** — if the bean implements these, Spring calls the relevant `setXxx()` so the bean can access its own name, the factory, or the context.
-4. **`BeanPostProcessor.postProcessBeforeInitialization()`** — runs for *every* bean in the container, before init callbacks. This is the extension point that powers things like `@Autowired`, `@PostConstruct`, and AOP proxy creation.
-5. **`@PostConstruct`** → **`InitializingBean.afterPropertiesSet()`** → custom `init-method` (in that order, if more than one is present).
-6. **`BeanPostProcessor.postProcessAfterInitialization()`** — runs after init callbacks. **This is where AOP proxies actually get created** — the bean you get back from the container may be a proxy wrapping your real object, not the object itself.
+1. **Bean Instantiation** — container calls the constructor (or a factory method/`@Bean` method).
+2. **Dependency Injection/ Populate properties** — dependencies injected (constructor args already in, now setter/field injection happens).
+3. **Aware Interfaces (Optional) ** `BeanNameAware` / `BeanFactoryAware` / `ApplicationContextAware` — if the bean implements these, Spring calls the relevant `setXxx()` so the bean can access its own name, the factory, or the context.
+4. **BeanPostProcessor – Before Initialization** `BeanPostProcessor.postProcessBeforeInitialization()`— runs for *every* bean in the container, before init callbacks. This is the extension point that powers things like `@Autowired`, `@PostConstruct`, and AOP proxy creation.
+5. **Initialization Phase** `@PostConstruct`** → **`InitializingBean.afterPropertiesSet()`** → custom `init-method` (in that order, if more than one is present).
+6. **BeanPostProcessor – After Initialization** `BeanPostProcessor.postProcessAfterInitialization()` — runs after init callbacks. **This is where AOP proxies actually get created** — the bean you get back from the container may be a proxy wrapping your real object, not the object itself.
 7. **Bean is ready** — lives in the singleton cache, used by the application.
 8. **Shutdown:** `@PreDestroy` → `DisposableBean.destroy()` → custom `destroy-method`, triggered when the context closes (`ConfigurableApplicationContext.close()`, or JVM shutdown hook if registered).
 
