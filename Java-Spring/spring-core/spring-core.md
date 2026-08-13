@@ -10,6 +10,9 @@
 
 Spring doesn't just `new` up your objects — a managed bean goes through a defined pipeline from definition to destruction:
 
+When you declare a bean using annotations (@Component) or configuration (@Bean), Spring takes full control over it.
+Here’s the typical lifecycle flow:
+
 1. **Bean Instantiation** — container calls the constructor (or a factory method/`@Bean` method).
 2. **Dependency Injection/ Populate properties** — dependencies injected (constructor args already in, now setter/field injection happens).
 3. **Aware Interfaces (Optional)** `BeanNameAware` / `BeanFactoryAware` / `ApplicationContextAware` — if the bean implements these, Spring calls the relevant `setXxx()` so the bean can access its own name, the factory, or the context.
