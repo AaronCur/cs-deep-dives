@@ -400,6 +400,26 @@ order.getCustomer().getName();   // LazyInitializationException — no active se
 
 ---
 
+## Resources
+
+**Bean lifecycle & DI**
+- [Customizing the Nature of a Bean — Spring Framework official docs](https://docs.spring.io/spring-framework/reference/core/beans/factory-nature.html) — the primary source on `InitializingBean`/`DisposableBean`, and confirms `BeanPostProcessor` is what actually drives these callbacks internally.
+- [Spring Bean Lifecycle — Spring Framework Guru](https://springframework.guru/spring-bean-lifecycle/) — walks the `Aware` interfaces and both `BeanPostProcessor` hooks with runnable examples; good for seeing the exact call order in practice.
+
+**AOP & proxying**
+- [Proxying Mechanisms — Spring Framework official docs](https://docs.spring.io/spring-framework/reference/core/aop/proxying.html) — the authoritative source on JDK dynamic proxy vs. CGLIB selection, and the `final`-class/`final`-method limitation.
+- [AOP Proxies — Spring Framework official docs](https://docs.spring.io/spring-framework/reference/core/aop/introduction-proxies.html) — background on why Spring AOP is proxy-based rather than true bytecode weaving, and how that trade-off shows up in practice (self-invocation, public-method-only advice).
+
+**@Transactional propagation & isolation**
+- [Transaction Propagation and Isolation in Spring @Transactional — Baeldung](https://www.baeldung.com/spring-transactional-propagation-isolation) — clear side-by-side coverage of all seven propagation types and four isolation levels, plus a note that Spring ignores `@Transactional` on internally-routed calls (ties directly into §3.4).
+- Spring Framework reference docs, Transaction Management chapter — confirms the defaults precisely: `PROPAGATION_REQUIRED`, `ISOLATION_DEFAULT`, rollback on unchecked exceptions only.
+
+**N+1 & lazy/eager loading**
+- [N+1 Query Problem with JPA and Hibernate — Vlad Mihalcea](https://vladmihalcea.com/n-plus-1-query-problem/) — widely regarded as the definitive treatment of this topic; explains why N+1 doesn't show up in a slow-query log (each query individually is fast) and why `FetchType.LAZY` should be the default over `EAGER`.
+- Spring Data JPA docs on `@EntityGraph` — the declarative alternative to `JOIN FETCH`, worth skimming once to see the attribute-paths syntax cold.
+
+---
+
 ## Self-Test Questions
 
 1. Put these in order: `@PostConstruct`, `BeanPostProcessor.postProcessAfterInitialization()`, constructor call, `InitializingBean.afterPropertiesSet()`.
