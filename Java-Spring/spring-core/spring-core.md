@@ -18,7 +18,7 @@ Here’s the typical lifecycle flow:
 3. **Aware Interfaces (Optional)** `BeanNameAware` / `BeanFactoryAware` / `ApplicationContextAware` — if the bean implements these, Spring calls the relevant `setXxx()` so the bean can access its own name, the factory, or the context.
 4. **BeanPostProcessor – Before Initialization** `BeanPostProcessor.postProcessBeforeInitialization()`— runs for *every* bean in the container, before init callbacks. Any registered BeanPostProcessor cab manipulate the bean before initialization. This is the extension point that powers things like `@Autowired`, `@PostConstruct`, and AOP proxy creation.
 5. **Initialization Phase** `@PostConstruct`** → **`InitializingBean.afterPropertiesSet()`** → custom `init-method` (in that order, if more than one is present).
-6. **BeanPostProcessor – After Initialization** `BeanPostProcessor.postProcessAfterInitialization()` — runs after init callbacks. **This is where AOP proxies actually get created** — the bean you get back from the container may be a proxy wrapping your real object, not the object itself.
+6. **BeanPostProcessor – After Initialization** Beans may be wrapped / enhanced after init `BeanPostProcessor.postProcessAfterInitialization()` — runs after init callbacks. **This is where AOP proxies actually get created** — the bean you get back from the container may be a proxy wrapping your real object, not the object itself.
 7. **Bean is ready** — lives in the singleton cache, used by the application.
 8. **Shutdown:** `@PreDestroy` → `DisposableBean.destroy()` → custom `destroy-method`, triggered when the context closes (`ConfigurableApplicationContext.close()`, or JVM shutdown hook if registered).
 
